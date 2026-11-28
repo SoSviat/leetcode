@@ -22,3 +22,6 @@ class Solution:
                 return i
 
         return -1
+
+        #O(n log n)
+        #O(n)
