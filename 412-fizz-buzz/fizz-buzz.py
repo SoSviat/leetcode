@@ -1,22 +1,18 @@
 class Solution:
-    def fizzBuzz(self, n: int) -> List[str]:
-        
+    def fizzBuzz(self, n: int) -> list[str]:
         res = []
-        
-        i=0 
-        for i in range(n):
-            i += 1
-            
-            res3 = i%3
-            res5 = i%5
+        i = 1
+        while i <= n:
+            if (i%3) == 0 and (i%5) == 0:  
+                res.append('FizzBuzz')
+            elif (i%3) == 0:
+                res.append('Fizz')
+            elif (i%5) == 0:
+                res.append('Buzz')
+            else:
+                r = str(i)
+                res.append(r)
 
-            if(res3 == 0 and res5 == 0):
-                i = 'FizzBuzz'
-            elif (res3 == 0):
-                i = 'Fizz'
-            elif (res5 == 0):
-                i = 'Buzz'
-               
-            i = str(i)
-            res.append(i)
-        return res        
+            i += 1
+
+        return(res)
