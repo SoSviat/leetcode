@@ -1,27 +1,35 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        
-        if len(s) != len(t):
+        if(len(s) != len(t)):
             return False
+  
+        len_s = len(s)-1 
 
-        dic_ = {}
-        
-        for i in s:
-            if i in dic_:
-                dic_[i] = dic_[i] + 1
-            else:
-                dic_[i] = 1
+        i = 0
+        anag_dict = {}
 
-        for i in t:
-            if i not in dic_:
+        while i <= len(s)-1:
+
+            if s[i] not in anag_dict:
+                anag_dict[s[i]] = 0
+
+            anag_dict[s[i]] +=1
+
+            i+= 1
+
+        #print(anag_dict)
+        j = 0 
+        while j <= len(s)-1:
+
+            if t[j] not in anag_dict:
                 return False
 
-            dic_[i] -= 1
+            if t[j] in anag_dict:
+                anag_dict[t[j]] -= 1
 
-            if dic_[i] == 0:
-                del dic_[i]
-            
+        #print(anag_dict[t[j]])
+            if anag_dict[t[j]] < 0:
+                return False
+            j += 1
+
         return True
-
-        #0(n)
-        #0(1)
