@@ -1,23 +1,16 @@
 class Solution:
-    def intersection(self, nums1: List[int], nums2: List[int]) -> List[int]:
+    def intersection(self, nums1: list[int], nums2: list[int]) -> list[int]:
+        dict_ = {}
+        res = []
+        for i in nums1:
+            dict_[i] = 1
 
-        s = set()
-        res = set()
-        
-        if(len(nums1) == 1 and len(nums2) == 1 and nums1[0] != nums2[0]):
-            return []
+        for i in nums2:
+            if i in dict_:
+                dict_[i] += 1
 
-        if(len(nums1) == 1):
-            return [nums1[0]]
-        
-        if(len(nums2) == 1):
-            return [nums2[0]]
+        for key, val in dict_.items():
+            if val >= 2:
+                res.append(key)
 
-        for i in range(len(nums1)):
-            s.add(nums1[i])
-            
-        for i in range(len(nums2)):
-            if nums2[i] in s:
-                res.add(nums2[i])
-
-        return list(res)
+        return res
