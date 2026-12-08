@@ -1,13 +1,10 @@
 class Solution:
-    def containsDuplicate(self, nums: List[int]) -> bool:
-        
-        res = set()
+    def containsDuplicate(self, nums: list[int]) -> bool:
+        set_ = set()
 
         for i in nums:
-            if i in res:
+            if i not in set_:
+                set_.add(i)
+            else:
                 return True
-            res.add(i)
         return False
-
-#O(n)
-#0(1)
